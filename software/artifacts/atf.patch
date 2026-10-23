@@ -1,0 +1,95 @@
+From 60a882fce91c83e565fffb1ea0c9461a276cfe36 Mon Sep 17 00:00:00 2001
+From: Telmo Alves <telmomiguel31@gmail.com>
+Date: Wed, 18 Feb 2026 16:11:26 +0000
+Subject: [PATCH] atf: zynqmp: Add Function to Enable Snoops but Disable DVM
+
+---
+ drivers/arm/cci/cci.c                      | 27 ++++++++++++++++++++++
+ include/drivers/arm/cci.h                  |  1 +
+ plat/arm/common/arm_cci.c                  |  3 +++
+ plat/xilinx/zynqmp/aarch64/zynqmp_common.c |  1 +
+ 4 files changed, 32 insertions(+)
+
+diff --git a/drivers/arm/cci/cci.c b/drivers/arm/cci/cci.c
+index 2adfe1718..a9581b77d 100644
+--- a/drivers/arm/cci/cci.c
++++ b/drivers/arm/cci/cci.c
+@@ -184,3 +184,30 @@ void cci_disable_snoop_dvm_reqs(unsigned int master_id)
+ 		;
+ }
+ 
++void cci_enable_snoop_disable_dvm_reqs(unsigned int master_id)
++{
++	int slave_if_id = cci_slave_if_map[master_id];
++
++	assert(master_id <= max_master_id);
++	assert((slave_if_id < cci_num_slave_ports) && (slave_if_id >= 0));
++	assert(cci_base != 0U);
++
++	/*
++	 * Enable Snoops and disable DVM messages, no need for Read/Modify/Write as
++	 * rest of bits are write ignore
++	 */
++	mmio_write_32(cci_base +
++		      SLAVE_IFACE_OFFSET(slave_if_id) + SNOOP_CTRL_REG,
++		      SNOOP_EN_BIT);
++
++	/*
++	 * Wait for the completion of the write to the Snoop Control Register
++	 * before testing the change_pending bit
++	 */
++	dsbish();
++
++	/* Wait for the dust to settle down */
++	while ((mmio_read_32(cci_base + STATUS_REG) & CHANGE_PENDING_BIT) != 0U)
++		;
++}
++
+diff --git a/include/drivers/arm/cci.h b/include/drivers/arm/cci.h
+index 5aea95a0c..2529c720c 100644
+--- a/include/drivers/arm/cci.h
++++ b/include/drivers/arm/cci.h
+@@ -120,6 +120,7 @@ void cci_init(uintptr_t base, const int *map, unsigned int num_cci_masters);
+ 
+ void cci_enable_snoop_dvm_reqs(unsigned int master_id);
+ void cci_disable_snoop_dvm_reqs(unsigned int master_id);
++void cci_enable_snoop_disable_dvm_reqs(unsigned int master_id);
+ 
+ #endif /* __ASSEMBLER__ */
+ #endif /* CCI_H */
+diff --git a/plat/arm/common/arm_cci.c b/plat/arm/common/arm_cci.c
+index 3795fc52f..ccb74386c 100644
+--- a/plat/arm/common/arm_cci.c
++++ b/plat/arm/common/arm_cci.c
+@@ -10,6 +10,7 @@
+ #include <drivers/arm/cci.h>
+ #include <lib/utils.h>
+ #include <plat/arm/common/plat_arm.h>
++#include <lib/mmio.h>
+ 
+ static const int cci_map[] = {
+ 	PLAT_ARM_CCI_CLUSTER0_SL_IFACE_IX,
+@@ -39,6 +40,8 @@ void __init plat_arm_interconnect_init(void)
+ void plat_arm_interconnect_enter_coherency(void)
+ {
+ 	cci_enable_snoop_dvm_reqs(MPIDR_AFFLVL1_VAL(read_mpidr_el1()));
++	mmio_write_32(0xFD6E0000UL + 0x90004UL, 0xffffffff); // disable prefetch in all interfaces
++	cci_enable_snoop_disable_dvm_reqs(1); //enable cci port of PL
+ }
+ 
+ /******************************************************************************
+diff --git a/plat/xilinx/zynqmp/aarch64/zynqmp_common.c b/plat/xilinx/zynqmp/aarch64/zynqmp_common.c
+index 9f374b03d..db295b972 100644
+--- a/plat/xilinx/zynqmp/aarch64/zynqmp_common.c
++++ b/plat/xilinx/zynqmp/aarch64/zynqmp_common.c
+@@ -26,6 +26,7 @@ const mmap_region_t plat_arm_mmap[] = {
+ 	{ DEVICE0_BASE, DEVICE0_BASE, DEVICE0_SIZE, MT_DEVICE | MT_RW | MT_SECURE },
+ 	{ DEVICE1_BASE, DEVICE1_BASE, DEVICE1_SIZE, MT_DEVICE | MT_RW | MT_SECURE },
+ 	{ CRF_APB_BASE, CRF_APB_BASE, CRF_APB_SIZE, MT_DEVICE | MT_RW | MT_SECURE },
++	{ UL(0x80000000), UL(0x80000000), UL(0x30000), MT_DEVICE | MT_RW | MT_SECURE },
+ 	{0}
+ };
+ 
+-- 
+2.43.0
+

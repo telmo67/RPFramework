@@ -1,0 +1,4 @@
+syn_driver
+*.s
+*.o
+*.csv

@@ -1,0 +1,90 @@
+diff --git a/src/arch/armv8/armv8-a/inc/arch/page_table.h b/src/arch/armv8/armv8-a/inc/arch/page_table.h
+index bcfd2e4..e625d26 100644
+--- a/src/arch/armv8/armv8-a/inc/arch/page_table.h
++++ b/src/arch/armv8/armv8-a/inc/arch/page_table.h
+@@ -120,11 +120,11 @@
+     (PTE_ATTR(2) | PTE_AP_RW | PTE_SH_IS | PTE_AF | PTE_XN)
+ 
+ #define PTE_VM_FLAGS                                                           \
+-    (PTE_MEMATTR_NRML_OWBC | PTE_MEMATTR_NRML_IWBC | PTE_SH_NS | PTE_S2AP_RW | \
+-     PTE_AF)
++    (PTE_MEMATTR_NRML_OWBC | PTE_MEMATTR_NRML_IWBC | PTE_SH_OS | PTE_S2AP_RW | \
++      PTE_AF)
+ 
+ #define PTE_VM_DEV_FLAGS \
+-    (PTE_MEMATTR_DEV_GRE | PTE_SH_NS | PTE_S2AP_RW | PTE_AF)
++    (PTE_MEMATTR_DEV_GRE | PTE_SH_OS | PTE_S2AP_RW | PTE_AF)
+ 
+ #ifndef __ASSEMBLER__
+ 
+diff --git a/src/arch/armv8/armv8-a/inc/arch/smmuv2.h b/src/arch/armv8/armv8-a/inc/arch/smmuv2.h
+index b6e8a2d..9a2b3bd 100644
+--- a/src/arch/armv8/armv8-a/inc/arch/smmuv2.h
++++ b/src/arch/armv8/armv8-a/inc/arch/smmuv2.h
+@@ -387,5 +387,6 @@ streamid_t smmu_sme_get_mask(size_t sme);
+ bool smmu_sme_is_group(size_t sme);
+ bool smmu_compatible_sme_exists(streamid_t mask, streamid_t id, size_t ctx,
+                                 bool group);
++bool smmu_add_bypass_stream(streamid_t id);
+ 
+ #endif
+diff --git a/src/arch/armv8/armv8-a/iommu.c b/src/arch/armv8/armv8-a/iommu.c
+index dc2d3d6..98c5658 100644
+--- a/src/arch/armv8/armv8-a/iommu.c
++++ b/src/arch/armv8/armv8-a/iommu.c
+@@ -7,10 +7,16 @@
+ #include <arch/smmuv2.h>
+ #include <config.h>
+ 
++#define GEM3_STREAM_ID  0x877
++
+ bool iommu_arch_init()
+ {   
+     if(cpu()->id == CPU_MASTER && platform.arch.smmu.base){
+         smmu_init();
++        if (!smmu_add_bypass_stream(GEM3_STREAM_ID)) {
++            ERROR("smmu: failed to add GEM3 bypass stream");
++        }
++        
+         return true;
+     }
+ 
+diff --git a/src/arch/armv8/armv8-a/smmuv2.c b/src/arch/armv8/armv8-a/smmuv2.c
+index 4a3712c..409d6c3 100644
+--- a/src/arch/armv8/armv8-a/smmuv2.c
++++ b/src/arch/armv8/armv8-a/smmuv2.c
+@@ -356,3 +356,33 @@ void smmu_write_s2c(size_t sme, size_t ctx_id)
+     }
+     spin_unlock(&smmu.sme_lock);
+ }
++
++bool smmu_add_bypass_stream(streamid_t id)
++{
++    streamid_t mask = 0;
++    bool group = false;
++
++    ssize_t sme = smmu_alloc_sme();
++    if (sme < 0) {
++        INFO("smmu: no free SME for bypass stream 0x%x", id);
++        return false;
++    }
++
++    size_t sme_idx = (size_t)sme;
++
++    smmu_write_sme(sme_idx, mask, id, group);
++
++    spin_lock(&smmu.sme_lock);
++
++    uint32_t s2cr = smmu.hw.glbl_rs0->S2CR[sme_idx];
++    s2cr = S2CR_CLEAR(s2cr);
++    s2cr |= S2CR_DFLT;
++    s2cr |= (0x1U << S2CR_TYPE_OFF);   /* BYPASS */
++    s2cr |= (0xffU & S2CR_CBNDX_MASK); /* no context bank */
++
++    smmu.hw.glbl_rs0->S2CR[sme_idx] = s2cr;
++
++    spin_unlock(&smmu.sme_lock);
++
++    return true;
++}
+\ No newline at end of file

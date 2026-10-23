@@ -1,0 +1,6 @@
+#ifndef VETTED_CODE_CONST_H
+#define VETTED_CODE_CONST_H
+
+#define CACHELINE_SIZE 64
+
+#endif

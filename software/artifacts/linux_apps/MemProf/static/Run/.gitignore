@@ -1,0 +1,4 @@
+memprof
+*.s
+*.o
+*.csv
