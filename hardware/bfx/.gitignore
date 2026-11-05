@@ -1,0 +1,6 @@
+.Xil/
+*.log
+*.jou
+*.str
+bfx/
+*.xsa

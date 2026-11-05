@@ -1,0 +1,441 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wave_config>
+   <wave_state>
+   </wave_state>
+   <db_ref_list>
+      <db_ref path="devil_tb_behav.wdb" id="1">
+         <top_modules>
+            <top_module name="ace_pkg" />
+            <top_module name="axi_pkg" />
+            <top_module name="axi_vip_pkg" />
+            <top_module name="bfx_ci_pkg" />
+            <top_module name="bfx_mi_pkg" />
+            <top_module name="bfx_pkg" />
+            <top_module name="bfx_snp_pkg" />
+            <top_module name="devil_tb" />
+            <top_module name="glbl" />
+            <top_module name="rggen_rtl_pkg" />
+            <top_module name="std" />
+            <top_module name="xil_common_vip_pkg" />
+         </top_modules>
+      </db_ref>
+   </db_ref_list>
+   <zoom_setting>
+      <ZoomStartTime time="34.988 ns"></ZoomStartTime>
+      <ZoomEndTime time="91.139 ns"></ZoomEndTime>
+      <Cursor1Time time="63.000 ns"></Cursor1Time>
+   </zoom_setting>
+   <column_width_setting>
+      <NameColumnWidth column_width="242"></NameColumnWidth>
+      <ValueColumnWidth column_width="117"></ValueColumnWidth>
+   </column_width_setting>
+   <WVObjectSize size="36" />
+   <wvobject type="logic" fp_name="/devil_tb/tb_reset">
+      <obj_property name="ElementShortName">tb_reset</obj_property>
+      <obj_property name="ObjectShortName">tb_reset</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/devil_tb/tb_clk">
+      <obj_property name="ElementShortName">tb_clk</obj_property>
+      <obj_property name="ObjectShortName">tb_clk</obj_property>
+   </wvobject>
+   <wvobject fp_name="divider170" type="divider">
+      <obj_property name="label">SNOOPS</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/devil_tb/DUT/design_1_i/bfx_wrapper_0/inst/i_bfx/i_snoop_handler/i_snoop_handler_controller/ac_req_i">
+      <obj_property name="ElementShortName">ac_req_i</obj_property>
+      <obj_property name="ObjectShortName">ac_req_i</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/devil_tb/DUT/design_1_i/bfx_wrapper_0/inst/i_bfx/i_snoop_handler/i_snoop_handler_controller/state_q">
+      <obj_property name="ElementShortName">state_q[2:0]</obj_property>
+      <obj_property name="ObjectShortName">state_q[2:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/devil_tb/DUT/design_1_i/bfx_wrapper_0/inst/i_bfx/i_snoop_handler/i_snoop_handler_dvm/state_q">
+      <obj_property name="ElementShortName">state_q[3:0]</obj_property>
+      <obj_property name="ObjectShortName">state_q[3:0]</obj_property>
+      <obj_property name="CustomSignalColor">#0000FF</obj_property>
+      <obj_property name="UseCustomSignalColor">true</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/devil_tb/DUT/design_1_i/bfx_wrapper_0/inst/i_bfx/i_snoop_handler/mif/read_req">
+      <obj_property name="ElementShortName">read_req</obj_property>
+      <obj_property name="ObjectShortName">read_req</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/devil_tb/DUT/design_1_i/bfx_wrapper_0/inst/i_bfx/i_snoop_handler/mif/read_req_valid">
+      <obj_property name="ElementShortName">read_req_valid</obj_property>
+      <obj_property name="ObjectShortName">read_req_valid</obj_property>
+      <obj_property name="CustomSignalColor">#FFD700</obj_property>
+      <obj_property name="UseCustomSignalColor">true</obj_property>
+   </wvobject>
+   <wvobject fp_name="divider423" type="divider">
+      <obj_property name="label">CI Arbiter</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/devil_tb/DUT/design_1_i/bfx_wrapper_0/inst/i_bfx/i_ci_arbiter/i_ci_arbiter_ru/state_q">
+      <obj_property name="ElementShortName">state_q[1:0]</obj_property>
+      <obj_property name="ObjectShortName">state_q[1:0]</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/devil_tb/DUT/design_1_i/bfx_wrapper_0/inst/i_bfx/i_ci_arbiter/i_ci_arbiter_ru/sel_resp_q">
+      <obj_property name="ElementShortName">sel_resp_q</obj_property>
+      <obj_property name="ObjectShortName">sel_resp_q</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/devil_tb/DUT/design_1_i/bfx_wrapper_0/inst/i_bfx/i_ci_arbiter/i_ci_arbiter_ru/arb_ready">
+      <obj_property name="ElementShortName">arb_ready</obj_property>
+      <obj_property name="ObjectShortName">arb_ready</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/devil_tb/DUT/design_1_i/bfx_wrapper_0/inst/i_bfx/i_ci_arbiter/i_ci_arbiter_ru/arb_valid">
+      <obj_property name="ElementShortName">arb_valid</obj_property>
+      <obj_property name="ObjectShortName">arb_valid</obj_property>
+   </wvobject>
+   <wvobject type="group" fp_name="group431">
+      <obj_property name="label">sif snoop handler</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <obj_property name="isExpanded"></obj_property>
+      <wvobject type="logic" fp_name="/devil_tb/DUT/design_1_i/bfx_wrapper_0/inst/i_bfx/sif_ru_1/read_req_ready">
+         <obj_property name="ElementShortName">read_req_ready</obj_property>
+         <obj_property name="ObjectShortName">read_req_ready</obj_property>
+      </wvobject>
+      <wvobject type="logic" fp_name="/devil_tb/DUT/design_1_i/bfx_wrapper_0/inst/i_bfx/sif_ru_1/read_req_valid">
+         <obj_property name="ElementShortName">read_req_valid</obj_property>
+         <obj_property name="ObjectShortName">read_req_valid</obj_property>
+      </wvobject>
+      <wvobject type="array" fp_name="/devil_tb/DUT/design_1_i/bfx_wrapper_0/inst/i_bfx/sif_ru_1/read_req">
+         <obj_property name="ElementShortName">read_req</obj_property>
+         <obj_property name="ObjectShortName">read_req</obj_property>
+      </wvobject>
+      <wvobject type="logic" fp_name="/devil_tb/DUT/design_1_i/bfx_wrapper_0/inst/i_bfx/sif_ru_1/read_resp_ready">
+         <obj_property name="ElementShortName">read_resp_ready</obj_property>
+         <obj_property name="ObjectShortName">read_resp_ready</obj_property>
+      </wvobject>
+      <wvobject type="logic" fp_name="/devil_tb/DUT/design_1_i/bfx_wrapper_0/inst/i_bfx/sif_ru_1/read_resp_valid">
+         <obj_property name="ElementShortName">read_resp_valid</obj_property>
+         <obj_property name="ObjectShortName">read_resp_valid</obj_property>
+      </wvobject>
+      <wvobject type="array" fp_name="/devil_tb/DUT/design_1_i/bfx_wrapper_0/inst/i_bfx/sif_ru_1/read_resp">
+         <obj_property name="ElementShortName">read_resp</obj_property>
+         <obj_property name="ObjectShortName">read_resp</obj_property>
+      </wvobject>
+   </wvobject>
+   <wvobject type="group" fp_name="group438">
+      <obj_property name="label">sif bfx controller</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <wvobject type="logic" fp_name="/devil_tb/DUT/design_1_i/bfx_wrapper_0/inst/i_bfx/sif_ru_2/read_req_ready">
+         <obj_property name="ElementShortName">read_req_ready</obj_property>
+         <obj_property name="ObjectShortName">read_req_ready</obj_property>
+      </wvobject>
+      <wvobject type="logic" fp_name="/devil_tb/DUT/design_1_i/bfx_wrapper_0/inst/i_bfx/sif_ru_2/read_req_valid">
+         <obj_property name="ElementShortName">read_req_valid</obj_property>
+         <obj_property name="ObjectShortName">read_req_valid</obj_property>
+      </wvobject>
+      <wvobject type="array" fp_name="/devil_tb/DUT/design_1_i/bfx_wrapper_0/inst/i_bfx/sif_ru_2/read_req">
+         <obj_property name="ElementShortName">read_req</obj_property>
+         <obj_property name="ObjectShortName">read_req</obj_property>
+      </wvobject>
+      <wvobject type="logic" fp_name="/devil_tb/DUT/design_1_i/bfx_wrapper_0/inst/i_bfx/sif_ru_2/read_resp_ready">
+         <obj_property name="ElementShortName">read_resp_ready</obj_property>
+         <obj_property name="ObjectShortName">read_resp_ready</obj_property>
+      </wvobject>
+      <wvobject type="logic" fp_name="/devil_tb/DUT/design_1_i/bfx_wrapper_0/inst/i_bfx/sif_ru_2/read_resp_valid">
+         <obj_property name="ElementShortName">read_resp_valid</obj_property>
+         <obj_property name="ObjectShortName">read_resp_valid</obj_property>
+      </wvobject>
+      <wvobject type="array" fp_name="/devil_tb/DUT/design_1_i/bfx_wrapper_0/inst/i_bfx/sif_ru_2/read_resp">
+         <obj_property name="ElementShortName">read_resp</obj_property>
+         <obj_property name="ObjectShortName">read_resp</obj_property>
+      </wvobject>
+   </wvobject>
+   <wvobject type="group" fp_name="group445">
+      <obj_property name="label">mif ci read</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <obj_property name="isExpanded"></obj_property>
+      <wvobject type="logic" fp_name="/devil_tb/DUT/design_1_i/bfx_wrapper_0/inst/i_bfx/mif_ru/read_req_ready">
+         <obj_property name="ElementShortName">read_req_ready</obj_property>
+         <obj_property name="ObjectShortName">read_req_ready</obj_property>
+      </wvobject>
+      <wvobject type="logic" fp_name="/devil_tb/DUT/design_1_i/bfx_wrapper_0/inst/i_bfx/mif_ru/read_req_valid">
+         <obj_property name="ElementShortName">read_req_valid</obj_property>
+         <obj_property name="ObjectShortName">read_req_valid</obj_property>
+      </wvobject>
+      <wvobject type="array" fp_name="/devil_tb/DUT/design_1_i/bfx_wrapper_0/inst/i_bfx/mif_ru/read_req">
+         <obj_property name="ElementShortName">read_req</obj_property>
+         <obj_property name="ObjectShortName">read_req</obj_property>
+      </wvobject>
+      <wvobject type="logic" fp_name="/devil_tb/DUT/design_1_i/bfx_wrapper_0/inst/i_bfx/mif_ru/read_resp_ready">
+         <obj_property name="ElementShortName">read_resp_ready</obj_property>
+         <obj_property name="ObjectShortName">read_resp_ready</obj_property>
+      </wvobject>
+      <wvobject type="logic" fp_name="/devil_tb/DUT/design_1_i/bfx_wrapper_0/inst/i_bfx/mif_ru/read_resp_valid">
+         <obj_property name="ElementShortName">read_resp_valid</obj_property>
+         <obj_property name="ObjectShortName">read_resp_valid</obj_property>
+      </wvobject>
+      <wvobject type="array" fp_name="/devil_tb/DUT/design_1_i/bfx_wrapper_0/inst/i_bfx/mif_ru/read_resp">
+         <obj_property name="ElementShortName">read_resp</obj_property>
+         <obj_property name="ObjectShortName">read_resp</obj_property>
+      </wvobject>
+   </wvobject>
+   <wvobject fp_name="divider424" type="divider">
+      <obj_property name="label">CI</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+   </wvobject>
+   <wvobject type="group" fp_name="group407">
+      <obj_property name="label">CI Read Unit Req</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <wvobject type="logic" fp_name="/devil_tb/DUT/design_1_i/bfx_wrapper_0/inst/i_bfx/i_coherent_interface/sif_ru/read_req_ready">
+         <obj_property name="ElementShortName">read_req_ready</obj_property>
+         <obj_property name="ObjectShortName">read_req_ready</obj_property>
+      </wvobject>
+      <wvobject type="logic" fp_name="/devil_tb/DUT/design_1_i/bfx_wrapper_0/inst/i_bfx/i_coherent_interface/sif_ru/read_req_valid">
+         <obj_property name="ElementShortName">read_req_valid</obj_property>
+         <obj_property name="ObjectShortName">read_req_valid</obj_property>
+      </wvobject>
+      <wvobject type="array" fp_name="/devil_tb/DUT/design_1_i/bfx_wrapper_0/inst/i_bfx/i_coherent_interface/sif_ru/read_req">
+         <obj_property name="ElementShortName">read_req</obj_property>
+         <obj_property name="ObjectShortName">read_req</obj_property>
+      </wvobject>
+      <wvobject type="logic" fp_name="/devil_tb/DUT/design_1_i/bfx_wrapper_0/inst/i_bfx/i_coherent_interface/sif_ru/read_resp_ready">
+         <obj_property name="ElementShortName">read_resp_ready</obj_property>
+         <obj_property name="ObjectShortName">read_resp_ready</obj_property>
+      </wvobject>
+      <wvobject type="logic" fp_name="/devil_tb/DUT/design_1_i/bfx_wrapper_0/inst/i_bfx/i_coherent_interface/sif_ru/read_resp_valid">
+         <obj_property name="ElementShortName">read_resp_valid</obj_property>
+         <obj_property name="ObjectShortName">read_resp_valid</obj_property>
+      </wvobject>
+      <wvobject type="array" fp_name="/devil_tb/DUT/design_1_i/bfx_wrapper_0/inst/i_bfx/i_coherent_interface/sif_ru/read_resp">
+         <obj_property name="ElementShortName">read_resp</obj_property>
+         <obj_property name="ObjectShortName">read_resp</obj_property>
+      </wvobject>
+   </wvobject>
+   <wvobject type="array" fp_name="/devil_tb/DUT/design_1_i/bfx_wrapper_0/inst/i_bfx/i_snoop_handler/mif/read_resp">
+      <obj_property name="ElementShortName">read_resp</obj_property>
+      <obj_property name="ObjectShortName">read_resp</obj_property>
+   </wvobject>
+   <wvobject type="group" fp_name="group169">
+      <obj_property name="label">AC Channel</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <wvobject type="logic" fp_name="/devil_tb/DUT/design_1_i/bfx_wrapper_0/inst/i_bfx/ace_acready">
+         <obj_property name="ElementShortName">ace_acready</obj_property>
+         <obj_property name="ObjectShortName">ace_acready</obj_property>
+         <obj_property name="CustomSignalColor">#FF00FF</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+      </wvobject>
+      <wvobject type="logic" fp_name="/devil_tb/DUT/design_1_i/bfx_wrapper_0/inst/i_bfx/ace_acvalid">
+         <obj_property name="ElementShortName">ace_acvalid</obj_property>
+         <obj_property name="ObjectShortName">ace_acvalid</obj_property>
+         <obj_property name="CustomSignalColor">#FFA500</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+      </wvobject>
+      <wvobject type="array" fp_name="/devil_tb/DUT/design_1_i/bfx_wrapper_0/inst/i_bfx/ace_acaddr">
+         <obj_property name="ElementShortName">ace_acaddr[43:0]</obj_property>
+         <obj_property name="ObjectShortName">ace_acaddr[43:0]</obj_property>
+      </wvobject>
+      <wvobject type="array" fp_name="/devil_tb/DUT/design_1_i/bfx_wrapper_0/inst/i_bfx/ace_acsnoop">
+         <obj_property name="ElementShortName">ace_acsnoop[3:0]</obj_property>
+         <obj_property name="ObjectShortName">ace_acsnoop[3:0]</obj_property>
+      </wvobject>
+      <wvobject type="array" fp_name="/devil_tb/DUT/design_1_i/bfx_wrapper_0/inst/i_bfx/ace_acprot">
+         <obj_property name="ElementShortName">ace_acprot[2:0]</obj_property>
+         <obj_property name="ObjectShortName">ace_acprot[2:0]</obj_property>
+      </wvobject>
+   </wvobject>
+   <wvobject type="group" fp_name="group168">
+      <obj_property name="label">CR Channel</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <wvobject type="logic" fp_name="/devil_tb/DUT/design_1_i/bfx_wrapper_0/inst/i_bfx/ace_crready">
+         <obj_property name="ElementShortName">ace_crready</obj_property>
+         <obj_property name="ObjectShortName">ace_crready</obj_property>
+         <obj_property name="CustomSignalColor">#FF00FF</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+      </wvobject>
+      <wvobject type="logic" fp_name="/devil_tb/DUT/design_1_i/bfx_wrapper_0/inst/i_bfx/ace_crvalid">
+         <obj_property name="ElementShortName">ace_crvalid</obj_property>
+         <obj_property name="ObjectShortName">ace_crvalid</obj_property>
+         <obj_property name="CustomSignalColor">#FFA500</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+      </wvobject>
+      <wvobject type="array" fp_name="/devil_tb/DUT/design_1_i/bfx_wrapper_0/inst/i_bfx/ace_crresp">
+         <obj_property name="ElementShortName">ace_crresp[4:0]</obj_property>
+         <obj_property name="ObjectShortName">ace_crresp[4:0]</obj_property>
+      </wvobject>
+   </wvobject>
+   <wvobject type="group" fp_name="group167">
+      <obj_property name="label">CD Channel</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <wvobject type="logic" fp_name="/devil_tb/DUT/design_1_i/bfx_wrapper_0/inst/i_bfx/ace_cdready">
+         <obj_property name="ElementShortName">ace_cdready</obj_property>
+         <obj_property name="ObjectShortName">ace_cdready</obj_property>
+         <obj_property name="CustomSignalColor">#FF00FF</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+      </wvobject>
+      <wvobject type="logic" fp_name="/devil_tb/DUT/design_1_i/bfx_wrapper_0/inst/i_bfx/ace_cdvalid">
+         <obj_property name="ElementShortName">ace_cdvalid</obj_property>
+         <obj_property name="ObjectShortName">ace_cdvalid</obj_property>
+         <obj_property name="CustomSignalColor">#FFA500</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+      </wvobject>
+      <wvobject type="array" fp_name="/devil_tb/DUT/design_1_i/bfx_wrapper_0/inst/i_bfx/ace_cddata">
+         <obj_property name="ElementShortName">ace_cddata[127:0]</obj_property>
+         <obj_property name="ObjectShortName">ace_cddata[127:0]</obj_property>
+      </wvobject>
+      <wvobject type="logic" fp_name="/devil_tb/DUT/design_1_i/bfx_wrapper_0/inst/i_bfx/ace_cdlast">
+         <obj_property name="ElementShortName">ace_cdlast</obj_property>
+         <obj_property name="ObjectShortName">ace_cdlast</obj_property>
+      </wvobject>
+   </wvobject>
+   <wvobject fp_name="divider171" type="divider">
+      <obj_property name="label">AW Channel</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+   </wvobject>
+   <wvobject type="group" fp_name="group139">
+      <obj_property name="label">AW_Channel</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <wvobject type="group" fp_name="group174">
+         <obj_property name="label">other signals</obj_property>
+         <obj_property name="DisplayName">label</obj_property>
+      </wvobject>
+   </wvobject>
+   <wvobject type="group" fp_name="group140">
+      <obj_property name="label">W_Channel</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+   </wvobject>
+   <wvobject type="group" fp_name="group141">
+      <obj_property name="label">B_Channel</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+   </wvobject>
+   <wvobject fp_name="divider174" type="divider">
+      <obj_property name="label">AR Channel</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+   </wvobject>
+   <wvobject type="group" fp_name="group173">
+      <obj_property name="label">AR_Channel</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <obj_property name="isExpanded"></obj_property>
+      <wvobject type="logic" fp_name="/devil_tb/DUT/design_1_i/bfx_wrapper_0/inst/i_bfx/ace_arready">
+         <obj_property name="ElementShortName">ace_arready</obj_property>
+         <obj_property name="ObjectShortName">ace_arready</obj_property>
+         <obj_property name="CustomSignalColor">#FF00FF</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+      </wvobject>
+      <wvobject type="logic" fp_name="/devil_tb/DUT/design_1_i/bfx_wrapper_0/inst/i_bfx/ace_arvalid">
+         <obj_property name="ElementShortName">ace_arvalid</obj_property>
+         <obj_property name="ObjectShortName">ace_arvalid</obj_property>
+         <obj_property name="CustomSignalColor">#FFA500</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+      </wvobject>
+      <wvobject type="array" fp_name="/devil_tb/DUT/design_1_i/bfx_wrapper_0/inst/i_bfx/ace_araddr">
+         <obj_property name="ElementShortName">ace_araddr[43:0]</obj_property>
+         <obj_property name="ObjectShortName">ace_araddr[43:0]</obj_property>
+      </wvobject>
+      <wvobject type="array" fp_name="/devil_tb/DUT/design_1_i/bfx_wrapper_0/inst/i_bfx/ace_arbar">
+         <obj_property name="ElementShortName">ace_arbar[1:0]</obj_property>
+         <obj_property name="ObjectShortName">ace_arbar[1:0]</obj_property>
+      </wvobject>
+      <wvobject type="array" fp_name="/devil_tb/DUT/design_1_i/bfx_wrapper_0/inst/i_bfx/ace_arburst">
+         <obj_property name="ElementShortName">ace_arburst[1:0]</obj_property>
+         <obj_property name="ObjectShortName">ace_arburst[1:0]</obj_property>
+      </wvobject>
+      <wvobject type="array" fp_name="/devil_tb/DUT/design_1_i/bfx_wrapper_0/inst/i_bfx/ace_arcache">
+         <obj_property name="ElementShortName">ace_arcache[3:0]</obj_property>
+         <obj_property name="ObjectShortName">ace_arcache[3:0]</obj_property>
+      </wvobject>
+      <wvobject type="array" fp_name="/devil_tb/DUT/design_1_i/bfx_wrapper_0/inst/i_bfx/ace_ardomain">
+         <obj_property name="ElementShortName">ace_ardomain[1:0]</obj_property>
+         <obj_property name="ObjectShortName">ace_ardomain[1:0]</obj_property>
+      </wvobject>
+      <wvobject type="array" fp_name="/devil_tb/DUT/design_1_i/bfx_wrapper_0/inst/i_bfx/ace_arid">
+         <obj_property name="ElementShortName">ace_arid[5:0]</obj_property>
+         <obj_property name="ObjectShortName">ace_arid[5:0]</obj_property>
+      </wvobject>
+      <wvobject type="array" fp_name="/devil_tb/DUT/design_1_i/bfx_wrapper_0/inst/i_bfx/ace_arlen">
+         <obj_property name="ElementShortName">ace_arlen[7:0]</obj_property>
+         <obj_property name="ObjectShortName">ace_arlen[7:0]</obj_property>
+      </wvobject>
+      <wvobject type="logic" fp_name="/devil_tb/DUT/design_1_i/bfx_wrapper_0/inst/i_bfx/ace_arlock">
+         <obj_property name="ElementShortName">ace_arlock</obj_property>
+         <obj_property name="ObjectShortName">ace_arlock</obj_property>
+      </wvobject>
+      <wvobject type="array" fp_name="/devil_tb/DUT/design_1_i/bfx_wrapper_0/inst/i_bfx/ace_arprot">
+         <obj_property name="ElementShortName">ace_arprot[2:0]</obj_property>
+         <obj_property name="ObjectShortName">ace_arprot[2:0]</obj_property>
+      </wvobject>
+      <wvobject type="array" fp_name="/devil_tb/DUT/design_1_i/bfx_wrapper_0/inst/i_bfx/ace_arqos">
+         <obj_property name="ElementShortName">ace_arqos[3:0]</obj_property>
+         <obj_property name="ObjectShortName">ace_arqos[3:0]</obj_property>
+      </wvobject>
+      <wvobject type="array" fp_name="/devil_tb/DUT/design_1_i/bfx_wrapper_0/inst/i_bfx/ace_arregion">
+         <obj_property name="ElementShortName">ace_arregion[3:0]</obj_property>
+         <obj_property name="ObjectShortName">ace_arregion[3:0]</obj_property>
+      </wvobject>
+      <wvobject type="array" fp_name="/devil_tb/DUT/design_1_i/bfx_wrapper_0/inst/i_bfx/ace_arsize">
+         <obj_property name="ElementShortName">ace_arsize[2:0]</obj_property>
+         <obj_property name="ObjectShortName">ace_arsize[2:0]</obj_property>
+      </wvobject>
+      <wvobject type="array" fp_name="/devil_tb/DUT/design_1_i/bfx_wrapper_0/inst/i_bfx/ace_arsnoop">
+         <obj_property name="ElementShortName">ace_arsnoop[3:0]</obj_property>
+         <obj_property name="ObjectShortName">ace_arsnoop[3:0]</obj_property>
+      </wvobject>
+      <wvobject type="array" fp_name="/devil_tb/DUT/design_1_i/bfx_wrapper_0/inst/i_bfx/ace_aruser">
+         <obj_property name="ElementShortName">ace_aruser[15:0]</obj_property>
+         <obj_property name="ObjectShortName">ace_aruser[15:0]</obj_property>
+      </wvobject>
+   </wvobject>
+   <wvobject type="group" fp_name="group190">
+      <obj_property name="label">R_Channel</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <wvobject type="array" fp_name="/devil_tb/DUT/design_1_i/bfx_wrapper_0/inst/i_bfx/ace_rdata">
+         <obj_property name="ElementShortName">ace_rdata[127:0]</obj_property>
+         <obj_property name="ObjectShortName">ace_rdata[127:0]</obj_property>
+      </wvobject>
+      <wvobject type="array" fp_name="/devil_tb/DUT/design_1_i/bfx_wrapper_0/inst/i_bfx/ace_rid">
+         <obj_property name="ElementShortName">ace_rid[5:0]</obj_property>
+         <obj_property name="ObjectShortName">ace_rid[5:0]</obj_property>
+      </wvobject>
+      <wvobject type="logic" fp_name="/devil_tb/DUT/design_1_i/bfx_wrapper_0/inst/i_bfx/ace_rlast">
+         <obj_property name="ElementShortName">ace_rlast</obj_property>
+         <obj_property name="ObjectShortName">ace_rlast</obj_property>
+      </wvobject>
+      <wvobject type="logic" fp_name="/devil_tb/DUT/design_1_i/bfx_wrapper_0/inst/i_bfx/ace_rready">
+         <obj_property name="ElementShortName">ace_rready</obj_property>
+         <obj_property name="ObjectShortName">ace_rready</obj_property>
+      </wvobject>
+      <wvobject type="array" fp_name="/devil_tb/DUT/design_1_i/bfx_wrapper_0/inst/i_bfx/ace_rresp">
+         <obj_property name="ElementShortName">ace_rresp[3:0]</obj_property>
+         <obj_property name="ObjectShortName">ace_rresp[3:0]</obj_property>
+      </wvobject>
+      <wvobject type="logic" fp_name="/devil_tb/DUT/design_1_i/bfx_wrapper_0/inst/i_bfx/ace_ruser">
+         <obj_property name="ElementShortName">ace_ruser</obj_property>
+         <obj_property name="ObjectShortName">ace_ruser</obj_property>
+      </wvobject>
+      <wvobject type="logic" fp_name="/devil_tb/DUT/design_1_i/bfx_wrapper_0/inst/i_bfx/ace_rvalid">
+         <obj_property name="ElementShortName">ace_rvalid</obj_property>
+         <obj_property name="ObjectShortName">ace_rvalid</obj_property>
+      </wvobject>
+   </wvobject>
+   <wvobject fp_name="divider115" type="divider">
+      <obj_property name="label">MI AR Channel</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+   </wvobject>
+   <wvobject type="group" fp_name="group142">
+      <obj_property name="label">AR_Channel</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <obj_property name="isExpanded"></obj_property>
+   </wvobject>
+   <wvobject type="group" fp_name="group150">
+      <obj_property name="label">R_Channel</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+   </wvobject>
+   <wvobject fp_name="divider116" type="divider">
+      <obj_property name="label">MI AW Channel</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+   </wvobject>
+   <wvobject type="group" fp_name="group129">
+      <obj_property name="label">AW_Channel</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+   </wvobject>
+   <wvobject type="group" fp_name="group157">
+      <obj_property name="label">W_Channel</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+   </wvobject>
+   <wvobject fp_name="divider377" type="divider">
+      <obj_property name="label">SNOOP HANDLER</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+   </wvobject>
+</wave_config>
