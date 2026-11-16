@@ -1,17 +1,15 @@
 <?xml version="1.0"?>
 <Index Version="1" Minor="0">
-	<Repository value="/home/telmo/Documents/Thesis/bfx/dfpga-tool-v2/hardware/ip_repo/MemProf_IP/ip">
+	<Repository value="/home/telmo/Documents/Thesis/Paper_ISCA/code/RPFramework/hardware/ip_repo/MemProf_IP/ip">
 	</Repository>
 	<IP>
-		<VLNV value="user.org:user:MemProf:3.0">
+		<VLNV value="user.org:user:MemProf:4.0">
 		</VLNV>
-		<DisplayName value="MemProf_v3_0">
+		<DisplayName value="MemProf_v4_0">
 		</DisplayName>
 		<Description value="MemProf is an IP definition for profiling the memory system activity in CPU+FPGA Heterogeneous Platforms.">
 		</Description>
-		<ManuallyDisabled value="true">
-		</ManuallyDisabled>
-		<CoreRevision value="9">
+		<CoreRevision value="10">
 		</CoreRevision>
 		<ComponentPath value="component.xml">
 		</ComponentPath>

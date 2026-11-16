@@ -1,7 +1,0 @@
-.Xil/
-*.log
-*.jou
-*.str
-*.pb
-xsim.dir
-.wdb

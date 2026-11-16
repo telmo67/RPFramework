@@ -32,11 +32,7 @@ module latch_set #(
     input   logic                                   [6 : 0] latch_id_i,
 
     // Active Bank Definition from Clear Set
-    input  logic [$clog2(NUM_BANKS)-1:0]                    active_bank_i,
-
-    // Debug Signals
-    output  logic                                           state_o,
-    output  logic                  [$clog2(NUM_SETS)-1 : 0] set_o
+    input  logic [$clog2(NUM_BANKS)-1:0]                    active_bank_i
 );
 
     typedef enum logic { 
@@ -55,9 +51,6 @@ module latch_set #(
     logic [SET_BITS-1:0] set_q, set_n;
 
     logic [$clog2(NUM_BANKS)-1:0] bank_q, bank_n;
-
-    assign state_o = state_q;
-    assign set_o = set_q;
 
     // State Logic
     always_comb begin

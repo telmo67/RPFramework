@@ -10,9 +10,7 @@ with pkgs;
 let
   packages = rec {
     platform = "zcu104";
-    # bitstream = "backstabbing";
-    bitstream = "bfx";
-    # bitstream = "decim";
+    bitstream = "profile";
     atf_patch = "on";
     # atf_patch = "off";
     #artifacts

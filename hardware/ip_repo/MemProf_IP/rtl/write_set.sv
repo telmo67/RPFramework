@@ -50,11 +50,7 @@ module write_set #(
     output logic                                            used_o,
 
     // Active Bank Definition from Clear Set
-    input  logic [$clog2(NUM_BANKS)-1:0]                    active_bank_i,
-
-    // Debug Signals    
-    output logic                                    [3 : 0] state_o,
-    output logic                                   [31 : 0] delay_cycles_o  
+    input  logic [$clog2(NUM_BANKS)-1:0]                    active_bank_i
 );
 
     // Sniff All Snoops
@@ -183,10 +179,6 @@ module write_set #(
     logic [6:0] id_q, id_n;
 
     assign latch_id_o = id_q;
-
-    assign state_o = state_q;
-
-    assign delay_cycles_o = SAMPLE_PERIOD_CYCLES;
 
     // Assert port used signal upon enabling BRAM access
     assign used_o = (state_q == COLLECT_REQ) || (state_q == COLLECT_RESP);

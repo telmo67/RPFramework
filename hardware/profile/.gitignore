@@ -1,0 +1,6 @@
+.Xil/
+*.log
+*.jou
+*.str
+profile_zcu*
+*.xsa

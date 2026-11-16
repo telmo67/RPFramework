@@ -1,5 +1,5 @@
-[submodule "hardware/ip_repo/bfx/rtl/3rd_party/pupl/common_cells"]
-	path = hardware/ip_repo/bfx/rtl/3rd_party/pupl/common_cells
+[submodule "hardware/ip_repo/rpf/3rd_party/pupl/common_cells"]
+	path = hardware/ip_repo/rpf/3rd_party/pupl/common_cells
 	url = https://github.com/pulp-platform/common_cells.git
 [submodule "software/artifacts/rt-bench"]
 	path = software/artifacts/rt-bench
