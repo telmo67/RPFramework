@@ -86,9 +86,9 @@ set_property BOARD_PART $board_part [current_project]
 set_property target_language Verilog [current_project]
 puts "INFO: Selected board definition: $board_part"
 
-# Register packaged RPF and MemProf IP (do not add their HDL recursively).
-set_property ip_repo_paths [list $ip_repo] [get_filesets sources_1]
-update_ip_catalog -rebuild
+# Register packaged RPF and MemProf IP.
+source [file join $ip_repo rpf register_rpf_ip.tcl]
+source [file join $ip_repo MemProf_IP register_memprof_ip.tcl]
 
 # Build design using the selected board's PS configuration.
 source $bd_script
