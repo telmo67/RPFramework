@@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
 
     installPhase = ''
         mkdir -p $out
-        rsync -av $src/ $out/ --exclude='linux_apps' --exclude='linux_src' --exclude='rt-bench'
+        rsync -av $src/ $out/ --exclude='linux_apps'
     '';
 
     dontUnpack = true;

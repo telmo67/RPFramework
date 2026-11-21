@@ -1,6 +1,7 @@
 { stdenv
 , fetchFromGitHub
 , toolchain
+, guest
 , platform
 , artifacts
 }:
@@ -9,25 +10,27 @@ stdenv.mkDerivation rec {
     pname = "baremetal_2-guest";
     version = "1.0.0";
 
-    # src = fetchFromGitHub {
-    #     owner = "bao-project";
-    #     repo = "bao-baremetal-guest";
-    #     rev = "4010db4ba5f71bae72d4ceaf4efa3219812c6b12"; # branch demo
-    #     sha256 = "sha256-aiKraDtjv+n/cXtdYdNDKlbzOiBxYTDrMT8bdG9B9vU=";
-    # };
-
-    src = "${artifacts}/baremetal_2";
+    src = "${artifacts}/baremetals/${guest}";
 
     nativeBuildInputs = [ toolchain]; #build time dependencies
 
-    dontUnpack = true;
-    dontBuild = true;
+    unpackPhase = ''
+       mkdir -p ./src
+       cp -r ${src}/* ./src
+    '';
+
+    buildPhase = ''
+        cd ./src
+        export ARCH=aarch64
+        export CROSS_COMPILE=aarch64-none-elf-
+        make PLATFORM=${platform} MEM_BASE=0x00000000 MEM_SIZE=0x08000000
+    '';
     
     installPhase = ''
         mkdir -p $out
-        cp ${src}/baremetal.asm $out/baremetal2.asm
-        cp ${src}/baremetal.lst $out/baremetal2.lst
-        cp ${src}/baremetal.bin $out/baremetal2.bin
+        cp ./build/${platform}/baremetal.asm $out/vm2.asm
+        cp ./build/${platform}/baremetal.lst $out/vm2.lst
+        cp ./build/${platform}/baremetal.bin $out/vm2.bin
     '';
 
 }

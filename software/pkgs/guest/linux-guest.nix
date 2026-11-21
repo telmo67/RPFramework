@@ -56,7 +56,7 @@ stdenv.mkDerivation rec {
 
     installPhase = ''
         mkdir -p $out
-        cp ${src} $out
+        cp ${src} $out/vm2.bin
     '';
 
 }

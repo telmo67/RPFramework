@@ -2,19 +2,37 @@
   pkgs ? import (fetchTarball {
     url = "https://github.com/NixOS/nixpkgs/archive/refs/tags/22.11.tar.gz";
     sha256 = "sha256:11w3wn2yjhaa5pv20gbfbirvjq6i3m7pqrq2msf0g7cv44vijwgw";
-  }) {}
+  }) {},
+  platform ? "zcu104",
+  setup ? "linux_solo",
+  profiler ? true,
 }:
 
 with pkgs;
 
 let
+  selectedProfiler = profiler;
+
+  setups = import ./setups.nix;
+
+  selectedSetup =
+    if builtins.hasAttr setup setups
+    then builtins.getAttr setup setups
+    else throw "Unknown setup '${setup}'. Available: ${builtins.concatStringsSep ", " (builtins.attrNames setups)}";
+
+  selectedPlatform =
+    if builtins.elem platform [ "zcu102" "zcu104" ]
+    then platform
+    else throw "Unsupported platform '${platform}'. Expected zcu102 or zcu104.";
+
   packages = rec {
-    platform = "zcu104";
-    bitstream = "profile";
-    atf_patch = "on";
-    # atf_patch = "off";
+    platform = selectedPlatform;
+    profiler = selectedProfiler;
+    bitstream = if profiler then "profile" else null;
+
     #artifacts
     artifacts = callPackage ./pkgs/artifacts/artifacts.nix {};
+
     # tools
     aarch64-none-elf = callPackage ./pkgs/toolchains/aarch64-none-elf-11-3.nix {};
     arm-none-eabi = callPackage ./pkgs/toolchains/arm-none-eabi-13-3.nix {};
@@ -22,22 +40,25 @@ let
     {
       toolchain = aarch64-none-elf; 
     };
-    # buildroot = callPackage ./pkgs/buildroot/buildroot.nix { inherit artifacts; inherit platform; };
 
-    # firmwares
-    baremetal_1 = callPackage ./pkgs/guest/baremetal_1-guest.nix 
-    {
-      toolchain = aarch64-none-elf;
-      inherit artifacts;
-      inherit platform;
-    };
+    # vms
+    baremetal_1 = if selectedSetup.vm1 == null then null
+    else callPackage ./pkgs/guest/baremetal_1-guest.nix 
+      {
+        toolchain = aarch64-none-elf;
+        guest = selectedSetup.vm1;
+        inherit artifacts;
+        inherit platform;
+      };
 
-    baremetal_2 = callPackage ./pkgs/guest/baremetal_2-guest.nix 
-    {
-      toolchain = aarch64-none-elf;
-      inherit artifacts;
-      inherit platform;
-    };
+    baremetal_2 = if selectedSetup.vm2 == "linux" then null
+    else callPackage ./pkgs/guest/baremetal_2-guest.nix 
+      {
+        toolchain = aarch64-none-elf;
+        guest = selectedSetup.vm2;
+        inherit artifacts;
+        inherit platform;
+      };
 
     linux = callPackage ./pkgs/guest/linux-guest.nix 
     { 
@@ -46,45 +67,54 @@ let
       inherit platform; 
     };
 
+    # bao
     bao = callPackage ./pkgs/bao/bao.nix
     {
       toolchain = aarch64-none-elf;
       vm1 = baremetal_1;
-      vm2 = linux;
-      #vm2 = baremetal_2;
+      vm2 = if selectedSetup.vm2 == "linux" then linux
+      else baremetal_2;
+      config = selectedSetup.baoConfig;
       inherit artifacts;
       inherit platform;
     };
 
-    r5_baremetal = callPackage ./pkgs/rpu/r5_baremetal.nix
-    {
-      toolchain = arm-none-eabi;
-      inherit artifacts;
-      inherit platform;
-    };
+    # rpu baremetal
+    r5_baremetal = if !profiler then null
+    else callPackage ./pkgs/rpu/r5_baremetal.nix
+      {
+        toolchain = arm-none-eabi;
+        inherit artifacts;
+        inherit platform;
+      };
 
+    # arm trusted firmware
     atf = callPackage ./pkgs/atf/atf.nix 
     { 
       toolchain = aarch64-none-elf; 
       inherit artifacts;
-      inherit atf_patch;
+      inherit profiler;
     };
 
+    # u-boot
     uboot = callPackage ./pkgs/u-boot/u-boot.nix
     {
       toolchain = aarch64-none-elf;
       inherit artifacts;
     };
     
+    # fimware
     xilinx_firmware = callPackage ./pkgs/firmware/firmware.nix 
     { 
       inherit artifacts; 
       inherit platform;
     }; 
 
+    # generate bif
     gen_sd = callPackage ./pkgs/gen_sd/gen_sd.nix 
     { 
       inherit artifacts; 
+      inherit profiler;
       inherit bao; 
       inherit bootgen; 
       inherit xilinx_firmware; 
@@ -108,14 +138,6 @@ let
             then  
                 sudo rm -r $BAO_SDCARD/*
                 sudo cp -r ${gen_sd}/boot_partition/* $BAO_SDCARD
-                # Not needed for booting, just for testing porpuses to load baremetal without bao
-                sudo cp ${baremetal_1}/baremetal1.bin $BAO_SDCARD
-                # Not needed for booting, just for testing porpuses to load baremetal without bao
-                sudo cp ${baremetal_2}/baremetal2.bin $BAO_SDCARD
-                # Not needed for booting, just for testing porpuses to load linux without bao
-                sudo cp ${linux}/linux.bin $BAO_SDCARD
-                # Not needed for booting, just for testing porpuses to load R5 code independently at u-boot
-                # sudo cp ${r5_baremetal}/r5_baremetal.bin $BAO_SDCARD
                 umount $BAO_SDCARD
                 echo $'\e[1;32m SD Card flashed!\e[0m'
             else
@@ -126,5 +148,3 @@ let
   };
 in
   packages
-
-
