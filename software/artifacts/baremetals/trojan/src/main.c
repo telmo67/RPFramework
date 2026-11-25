@@ -52,6 +52,11 @@
 
 volatile uint64_t cache_buf[INTERF_BUF_SIZE/sizeof(uint64_t)]  __attribute__((aligned(INTERF_BUF_SIZE)));
 
+/* Trojan access patterns*/
+#define SINGLE                  0
+#define FULL                    1
+#define SECRET_SETS             512
+
 volatile uint8_t timer_flag = 0;
 
 spinlock_t print_lock = SPINLOCK_INITVAL;
@@ -113,8 +118,17 @@ void timer_handler() {
 void inline hit_sets(uint32_t num_sets) {
     size_t line_stride = CACHE_LINE_SIZE_BYTES/sizeof(uint64_t);
     size_t set_stride = SET_STRIDE_BYTES/sizeof(uint64_t);
+    
+    #if SINGLE 
+        uint32_t num_ways = 1;  
+    #endif
+
+    #if FULL 
+        uint32_t num_ways = NUM_WAYS;  
+    #endif
+
     for (size_t set = 0; set < num_sets; set++) {
-        for (size_t way = 0; way < 3; way++) {
+        for (size_t way = 0; way < num_ways; way++) {
             cache_buf[set*line_stride + way*set_stride] = 0;
         }
     }
@@ -144,7 +158,7 @@ void main(void) {
     timer_flag = 0;
 
     for (uint32_t i=0; i<NUM_RUNS; i++) {
-        hit_sets(512);
+        hit_sets(SECRET_SETS);
         while(!timer_flag);
         timer_flag = 0;
     }

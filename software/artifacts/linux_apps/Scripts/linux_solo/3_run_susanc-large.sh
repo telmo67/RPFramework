@@ -1,0 +1,14 @@
+#!/bin/sh
+
+ROOT_DIR=$(realpath "..")
+MIBENCH_DIR=$ROOT_DIR/benchmarks/MiBench
+
+REPETITIONS=100
+WARM_UP=10
+
+cd $MIBENCH_DIR/automotive/susan
+echo "-> mibench/automotive/susanc-large"
+seq $WARM_UP | xargs -Iz ./runme_large-c.sh
+
+cd $MIBENCH_DIR/automotive/susan
+perf stat --table -r $REPETITIONS ./runme_large-c.sh
