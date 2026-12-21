@@ -3,7 +3,7 @@
 , toolchain
 , openssl
 , artifacts
-, atf_patch
+, profiler
 }:
 
 stdenv.mkDerivation rec {
@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
         sha256 = "sha256-In98OT60ELrbybj1dS6kLrdPSQFO7UbwNkb2zbxM0jo=";
     };
 
-    patches = if atf_patch == "on" then [
+    patches = if profiler then [
         "${artifacts}/atf.patch"
     ] else [];
 

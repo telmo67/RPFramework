@@ -49,15 +49,7 @@ module profile #(
     // Interrupt Signal,
     (* X_INTERFACE_INFO = "xilinx.com:signal:interrupt:1.0 irq_o INTERRUPT" *)
     (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME irq_o, SENSITIVITY EDGE_RISING, PortWidth 1" *)
-    output  logic                                       irq_o,
-
-    // Debug Signals
-    output logic                                [3 : 0] write_state_o,
-    output logic                                        latch_state_o,
-    output logic                                        en_o,
-    output logic               [$clog2(NUM_SETS)-1 : 0] set_o,
-    output logic              [$clog2(NUM_BANKS)-1 : 0] active_bank,
-    output logic                               [31 : 0] delay_cycles_o,         
+    output  logic                                       irq_o, 
 
     // Configuration Port
     input  wire          [C_CONFIG_AXI_ADDR_WIDTH-1 : 0] s01_axi_awaddr,
@@ -86,7 +78,7 @@ module profile #(
 
     logic [6:0] id;     
     logic clr, latch_clear;
-    //logic [$clog2(NUM_BANKS)-1:0] active_bank; 
+    logic [$clog2(NUM_BANKS)-1:0] active_bank; 
     logic used;   
 
     // Port A
@@ -160,9 +152,7 @@ module profile #(
         // BRAM Port In-Use (High Priority Definition)
         .used_o(used),
         // Active Bank
-        .active_bank_i(active_bank),
-        .state_o(write_state_o),
-        .delay_cycles_o           
+        .active_bank_i(active_bank)
     );
 
     latch_set #(
@@ -194,10 +184,7 @@ module profile #(
         // Sniff ID
         .latch_id_i(id),
         // Active Bank
-        .active_bank_i(active_bank),
-        // Debug Signals
-        .state_o(latch_state_o),
-        .set_o   
+        .active_bank_i(active_bank)
     );
 
     clear_set #(
